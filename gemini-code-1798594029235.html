@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CocoroShiba ($COCOROSHIBA) | Official Website</title>
+  <meta name="description" content="CocoroShiba ($COCOROSHIBA) - Fair Launch Meme Coin on BNB Chain via Four.meme. 0% Tax, 1B Supply, LP Burned." />
+  <style>
+    :root {
+      --bg-dark: #070707;
+      --bg-card: #121212;
+      --gold: #d4af37;
+      --gold-light: #f7d972;
+      --text-main: #ffffff;
+      --text-muted: #b8b8b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 7, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 15px 24px;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 90px 20px 70px;
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 55%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #fff, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #000;
+      border: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+
+    /* Contract Address Box */
+    .ca-box {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ca-text {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    section {
+      padding: 70px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 42px;
+    }
+
+    /* Tokenomics Grid */
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .token-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .token-card h3 {
+      font-size: 1.4rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .token-card p {
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* Roadmap Grid */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .phase-card h3 {
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+    }
+
+    .phase-card ul {
+      list-style: none;
+      color: #dcdcdc;
+    }
+
+    .phase-card ul li {
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .phase-card ul li::before {
+      content: "✦";
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .social-links {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .social-links a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .social-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">COCOROSHIBA</a>
+      <nav>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://t.me/RealCocoroShiba" target="_blank">Telegram</a>
+        <a href="https://x.com/CocoroShibaCoin" target="_blank">X</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="badge">Fair Launch on BNB Chain • Four.meme</div>
+    <h1>$COCOROSHIBA</h1>
+    <p>
+      The bold black-and-gold Shiba meme coin built for the community.
+      0% Tax, 1 Billion Total Supply, and LP Burned upon graduation to PancakeSwap.
+    </p>
+
+    <div class="btn-group">
+      <a href="https://four.meme/en/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" class="btn btn-gold">
+        Buy on Four.meme
+      </a>
+      <a href="https://t.me/RealCocoroShiba" target="_blank" class="btn btn-outline">
+        Join Telegram
+      </a>
+    </div>
+
+    <div class="ca-box">
+      <span class="ca-text" id="ca-address">0xe13528fcccc3306d3accfef436236fe780ab4444</span>
+      <button class="copy-btn" id="copy-btn" onclick="copyCA()">Copy CA</button>
+    </div>
+  </div>
+
+  <!-- Tokenomics Section -->
+  <section id="tokenomics">
+    <h2 class="section-title">TOKENOMICS</h2>
+    <p class="section-sub">Simple, transparent, and 100% fair launch on BNB Smart Chain (BEP-20).</p>
+
+    <div class="token-grid">
+      <div class="token-card">
+        <h3>$COCOROSHIBA</h3>
+        <p>Token Ticker</p>
+      </div>
+      <div class="token-card">
+        <h3>1,000,000,000</h3>
+        <p>Total Supply (1B)</p>
+      </div>
+      <div class="token-card">
+        <h3>0% / 0%</h3>
+        <p>Buy / Sell Tax</p>
+      </div>
+      <div class="token-card">
+        <h3>80% / 20%</h3>
+        <p>Bonding Curve / Burned LP</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap Section -->
+  <section id="roadmap">
+    <h2 class="section-title">ROADMAP</h2>
+    <p class="section-sub">Step-by-step path from Four.meme launch to PancakeSwap and beyond.</p>
+
+    <div class="roadmap-grid">
+      <div class="phase-card">
+        <h3>Phase 1: Launch & Setup</h3>
+        <ul>
+          <li>Black & Gold Brand Identity</li>
+          <li>Official Website (cocoroshiba.com)</li>
+          <li>Fair Launch on Four.meme (0% Tax)</li>
+          <li>X & Telegram Community Setup</li>
+          <li>Buy Bot & Auto-Forwarding Integration</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <h3>Phase 2: Trust & Growth</h3>
+        <ul>
+          <li>BscScan Token Profile & Logo Update</li>
+          <li>Meme & Short Video Marketing</li>
+          <li>Community Raiding Campaigns</li>
+          <li>Bonding Curve Milestones (25%, 50%, 75%)</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <h3>Phase 3: PancakeSwap & Beyond</h3>
+        <ul>
+          <li>100% Bonding Curve Completion</li>
+          <li>PancakeSwap Listing (LP Burned Forever)</li>
+          <li>DexScreener & DexTools Updates</li>
+          <li>CoinGecko & CMC Applications</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social-links">
+      <a href="https://x.com/CocoroShibaCoin" target="_blank">X (@CocoroShibaCoin)</a>
+      <a href="https://t.me/RealCocoroShiba" target="_blank">Telegram (@RealCocoroShiba)</a>
+      <a href="https://bscscan.com/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">BscScan</a>
+      <a href="https://four.meme/en/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">Four.meme</a>
+    </div>
+    <p>© 2026 CocoroShiba ($COCOROSHIBA). All rights reserved.</p>
+  </footer>
+
+  <script>
+    function copyCA() {
+      const ca = document.getElementById("ca-address").innerText;
+      const btn = document.getElementById("copy-btn");
+      navigator.clipboard.writeText(ca).then(() => {
+        btn.innerText = "Copied!";
+        setTimeout(() => {
+          btn.innerText = "Copy CA";
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
