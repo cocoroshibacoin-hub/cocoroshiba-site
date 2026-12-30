@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CocoroShiba | A little Shiba. A big heart.</title>
-  <meta name="description" content="Meet CocoroShiba — a black-and-white Shiba Inu inspired community project on BNB Chain via Four.meme." />
+  <meta name="description" content="Meet CocoroShiba — a black-and-white Shiba Inu inspired community project on BNB Chain." />
   <style>
     :root {
-      --bg-dark: #0a0a0a;
-      --bg-surface: rgba(18, 18, 18, 0.85);
+      --bg: #0a0a0a;
+      --surface: #121212;
       --gold: #e5c158;
-      --gold-light: #f6e08e;
-      --text-main: #f5f5f5;
-      --text-muted: #c2c2c9;
-      --border: rgba(255, 255, 255, 0.1);
-      --gold-border: rgba(229, 193, 88, 0.4);
+      --gold-light: #f3d77c;
+      --text: #f5f5f5;
+      --muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.08);
+      --gold-border: rgba(229, 193, 88, 0.35);
     }
 
     * {
@@ -25,12 +25,8 @@
     }
 
     body {
-      background:
-        radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.12) 0%, transparent 35%),
-        radial-gradient(circle at 20% 25%, rgba(212, 175, 55, 0.28) 0%, transparent 45%),
-        linear-gradient(135deg, #050505 0%, #1c1504 45%, #3a2b08 75%, #070707 100%);
-      background-attachment: fixed;
-      color: var(--text-main);
+      background-color: var(--bg);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
     }
@@ -40,10 +36,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(10, 10, 10, 0.88);
+      background: rgba(10, 10, 10, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
+      padding: 16px 28px;
     }
 
     .nav-container {
@@ -56,58 +52,38 @@
       gap: 16px;
     }
 
-    /* 3D Brand Logo Text */
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.45rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
+      font-size: 1.2rem;
+      font-weight: 700;
       color: #ffffff;
       text-decoration: none;
-      text-transform: uppercase;
-      text-shadow:
-        0 1px 0 #cccccc,
-        0 2px 0 #b3b3b3,
-        0 3px 0 #999999,
-        0 4px 0 #666666,
-        0 6px 10px rgba(0, 0, 0, 0.85);
-      transition: transform 0.2s ease;
-    }
-
-    .brand:hover {
-      transform: translateY(-1px);
     }
 
     .brand span {
-      margin-left: -6px;
-      color: #f6e08e;
-      text-shadow:
-        0 1px 0 #d4af37,
-        0 2px 0 #b89228,
-        0 3px 0 #8c6d1b,
-        0 4px 0 #5c450d,
-        0 6px 12px rgba(229, 193, 88, 0.45);
+      color: var(--gold);
+      margin-left: -4px;
     }
 
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--gold);
+      border: 1px solid var(--gold);
     }
 
     nav {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 26px;
     }
 
     nav a {
-      color: var(--text-muted);
+      color: var(--muted);
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 500;
@@ -115,7 +91,7 @@
     }
 
     nav a:hover {
-      color: var(--text-main);
+      color: #ffffff;
     }
 
     .nav-actions {
@@ -124,7 +100,7 @@
       gap: 12px;
     }
 
-    .tg-icon-btn {
+    .tg-btn {
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -132,41 +108,40 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-main);
+      color: #ffffff;
       text-decoration: none;
       font-size: 0.9rem;
-      transition: border-color 0.2s;
     }
 
-    .tg-icon-btn:hover {
+    .tg-btn:hover {
       border-color: var(--gold);
       color: var(--gold);
     }
 
-    .btn-pill-gold {
+    .btn-gold {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #000;
-      padding: 9px 20px;
+      color: #000000;
+      padding: 10px 22px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.9rem;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.2s, opacity 0.2s;
+      transition: opacity 0.2s, transform 0.2s;
     }
 
-    .btn-pill-gold:hover {
-      transform: translateY(-1px);
+    .btn-gold:hover {
       opacity: 0.92;
+      transform: translateY(-1px);
     }
 
-    .btn-pill-outline {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: #ffffff;
       border: 1px solid var(--border);
-      padding: 9px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       font-weight: 500;
       font-size: 0.9rem;
@@ -176,16 +151,16 @@
       transition: border-color 0.2s, background 0.2s;
     }
 
-    .btn-pill-outline:hover {
-      border-color: rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.1);
+    .btn-outline:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    /* Hero Section (2 Columns) */
-    .hero-wrapper {
+    /* Hero */
+    .hero {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 70px 24px 60px;
+      padding: 68px 28px 56px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
@@ -193,7 +168,7 @@
     }
 
     .hero-tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold);
@@ -221,46 +196,50 @@
       margin-bottom: 22px;
     }
 
-    .hero-left h1 .highlight {
+    .hero-left h1 span {
       color: var(--gold);
     }
 
     .hero-left p {
-      color: var(--text-muted);
-      font-size: 1.08rem;
-      max-width: 500px;
-      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 490px;
+      margin-bottom: 28px;
     }
 
-    .hero-buttons {
+    .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
-    .ca-mini {
+    .ca-note {
+      font-size: 0.8rem;
+      color: #71717a;
+      margin: 14px 0 8px;
+    }
+
+    .ca-box {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--gold-border);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 10px;
       font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 8px;
+      color: var(--muted);
       max-width: 100%;
-      backdrop-filter: blur(6px);
     }
 
-    .ca-mini code {
-      color: var(--text-main);
+    .ca-box code {
+      color: #ffffff;
       font-family: monospace;
       word-break: break-all;
     }
 
-    .copy-mini-btn {
+    .copy-btn {
       background: transparent;
       border: 1px solid var(--gold-border);
       color: var(--gold);
@@ -271,59 +250,55 @@
       cursor: pointer;
     }
 
-    .copy-mini-btn:hover {
+    .copy-btn:hover {
       background: var(--gold);
-      color: #000;
+      color: #000000;
     }
 
     .hero-right {
-      position: relative;
       display: flex;
       justify-content: center;
     }
 
-    .hero-image-card {
+    .art-card {
       position: relative;
       border-radius: 24px;
       overflow: hidden;
       border: 1px solid var(--gold-border);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(229, 193, 88, 0.2);
-      background: #000;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      background: #000000;
       max-width: 440px;
       width: 100%;
     }
 
-    .hero-image-card img {
+    .art-card img {
       width: 100%;
       height: auto;
       display: block;
     }
 
-    .img-badge {
+    .art-badge {
       position: absolute;
       bottom: 16px;
       right: 16px;
-      background: rgba(10, 10, 10, 0.85);
+      background: rgba(10, 10, 10, 0.88);
       backdrop-filter: blur(6px);
       border: 1px solid var(--gold-border);
-      color: var(--text-main);
+      color: #ffffff;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.5px;
     }
 
-    .img-badge span {
+    .art-badge span {
       color: var(--gold);
     }
 
     /* Stats Bar */
     .stats-bar {
       max-width: 1180px;
-      margin: 0 auto 60px;
-      background: rgba(10, 10, 10, 0.55);
-      backdrop-filter: blur(8px);
+      margin: 0 auto 30px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       display: grid;
@@ -331,43 +306,43 @@
       padding: 28px 24px;
     }
 
-    .stat-item {
+    .stat {
       text-align: center;
       padding: 0 12px;
     }
 
-    .stat-item:not(:last-child) {
+    .stat:not(:last-child) {
       border-right: 1px solid var(--border);
     }
 
-    .stat-value {
+    .stat-val {
       font-size: 1.45rem;
       font-weight: 700;
       color: var(--gold);
       margin-bottom: 4px;
     }
 
-    .stat-label {
+    .stat-lbl {
       font-size: 0.72rem;
       letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     /* Sections */
     section {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 75px 24px;
+      padding: 70px 28px;
     }
 
-    .section-header {
+    .sec-head {
       text-align: center;
-      margin-bottom: 48px;
+      margin-bottom: 42px;
     }
 
-    .section-kicker {
-      font-size: 0.78rem;
+    .sec-kicker {
+      font-size: 0.76rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold);
@@ -375,38 +350,36 @@
       margin-bottom: 8px;
     }
 
-    .section-title {
-      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+    .sec-title {
+      font-size: clamp(1.9rem, 3.5vw, 2.4rem);
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .section-sub {
-      color: var(--text-muted);
+    .sec-sub {
+      color: var(--muted);
       max-width: 600px;
       margin: 0 auto;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
-    /* Tokenomics Grid */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 20px;
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
     .card {
-      background: var(--bg-surface);
-      backdrop-filter: blur(8px);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 28px 22px;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-
-    .card:hover {
-      border-color: var(--gold-border);
-      transform: translateY(-3px);
     }
 
     .token-card {
@@ -414,43 +387,24 @@
     }
 
     .token-card h3 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--gold-light);
       margin-bottom: 6px;
     }
 
     .token-card p {
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 0.9rem;
     }
 
-    /* How to Buy */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-    }
-
-    .step-num {
-      display: inline-block;
+    .step-label {
       color: var(--gold);
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 1px;
       margin-bottom: 10px;
     }
 
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Roadmap */
     .roadmap-card {
       border-top: 3px solid var(--gold);
     }
@@ -461,10 +415,10 @@
     }
 
     .roadmap-card ul li {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      color: var(--muted);
+      font-size: 0.94rem;
       margin-bottom: 10px;
-      padding-left: 20px;
+      padding-left: 18px;
       position: relative;
     }
 
@@ -475,14 +429,12 @@
       left: 0;
     }
 
-    /* Footer */
     footer {
-      background: rgba(5, 5, 5, 0.75);
       border-top: 1px solid var(--border);
-      padding: 45px 24px;
+      padding: 38px 24px;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
     .footer-links {
@@ -490,38 +442,32 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 24px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .footer-links a {
-      color: var(--text-main);
+      color: #ffffff;
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.2s;
     }
 
     .footer-links a:hover {
       color: var(--gold);
     }
 
-    /* Mobile Responsive */
     @media (max-width: 860px) {
-      .hero-wrapper {
+      .hero {
         grid-template-columns: 1fr;
         text-align: center;
         padding-top: 40px;
       }
 
-      .hero-tag {
+      .hero-tag, .btn-row {
         justify-content: center;
       }
 
       .hero-left p {
-        margin: 0 auto 26px;
-      }
-
-      .hero-buttons {
-        justify-content: center;
+        margin: 0 auto 24px;
       }
 
       .stats-bar {
@@ -529,7 +475,7 @@
         gap: 20px;
       }
 
-      .stat-item:not(:last-child) {
+      .stat:not(:last-child) {
         border-right: none;
         border-bottom: 1px solid var(--border);
         padding-bottom: 16px;
@@ -548,84 +494,85 @@
       </a>
       <nav>
         <a href="#about">About</a>
-        <a href="#tokenomics">Tokenomics</a>
+        <a href="#vision">Vision</a>
+        <a href="#tokenomics">Token</a>
         <a href="#roadmap">Roadmap</a>
-        <a href="#how-to-buy">How to Buy</a>
         <a href="https://t.me/RealCocoroShiba" target="_blank">Community</a>
       </nav>
       <div class="nav-actions">
-        <a href="https://t.me/RealCocoroShiba" target="_blank" class="tg-icon-btn" title="Telegram">✈</a>
-        <a href="https://four.meme/en/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" class="btn-pill-gold">
-          Explore Token ↗
-        </a>
+        <a href="https://t.me/RealCocoroShiba" target="_blank" class="tg-btn" title="Telegram">✈</a>
+        <a href="#tokenomics" class="btn-gold">Explore Token ↗</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <main id="about" class="hero-wrapper">
+  <!-- Hero -->
+  <main id="about" class="hero">
     <div class="hero-left">
       <div class="hero-tag">A Community-Powered Meme Project</div>
-      <h1>A little <span class="highlight">Shiba.</span><br />A big heart.</h1>
+      <h1>A little <span>Shiba.</span><br />A big heart.</h1>
       <p>
         Meet CocoroShiba — a black-and-white Shiba Inu inspired community project on BNB Chain.
         Built around good energy, creativity, and the people who bring it to life.
       </p>
 
-      <div class="hero-buttons">
-        <a href="https://four.meme/en/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" class="btn-pill-gold">
+      <div class="btn-row">
+        <a href="https://four.meme/en/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" class="btn-gold">
           Buy on Four.meme ↗
         </a>
-        <a href="https://bscscan.com/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" class="btn-pill-outline">
+        <a href="https://bscscan.com/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" class="btn-outline">
           View Contract
         </a>
-        <a href="https://t.me/RealCocoroShiba" target="_blank" class="btn-pill-outline">
+      </div>
+      <div class="btn-row">
+        <a href="https://t.me/RealCocoroShiba" target="_blank" class="btn-outline">
           Join the Community
         </a>
       </div>
 
-      <div class="ca-mini">
+      <p class="ca-note">Search Four.meme using the contract address below.</p>
+      <div class="ca-box">
         <span>CA:</span>
         <code id="ca-text">0xe13528fcccc3306d3accfef436236fe780ab4444</code>
-        <button class="copy-mini-btn" id="copy-btn" onclick="copyCA()">Copy</button>
+        <button class="copy-btn" id="copy-btn" onclick="copyCA()">Copy</button>
       </div>
     </div>
 
     <div class="hero-right">
-      <div class="hero-image-card">
-        <img src="Gemini_Generated_Image_e61dcb8aa959700e.jpeg" alt="CocoroShiba Official Art" />
-        <div class="img-badge"><span>✦</span> Black • White • Gold</div>
+      <div class="art-card">
+        <img src="Gemini_Generated_Image_e61dcb8aa959700e.jpeg" alt="CocoroShiba" />
+        <div class="art-badge"><span>✦</span> Black • White • Gold</div>
       </div>
     </div>
   </main>
 
   <!-- Stats Bar -->
   <div class="stats-bar">
-    <div class="stat-item">
-      <div class="stat-value">1,000,000,000</div>
-      <div class="stat-label">Total Supply</div>
+    <div class="stat">
+      <div class="stat-val">1,000,000,000</div>
+      <div class="stat-lbl">Total Supply</div>
     </div>
-    <div class="stat-item">
-      <div class="stat-value">BNB Chain</div>
-      <div class="stat-label">Network</div>
+    <div class="stat">
+      <div class="stat-val">BNB Chain</div>
+      <div class="stat-lbl">Network</div>
     </div>
-    <div class="stat-item">
-      <div class="stat-value">Community</div>
-      <div class="stat-label">Powered by People</div>
+    <div class="stat">
+      <div class="stat-val">Community</div>
+      <div class="stat-lbl">Powered by People</div>
     </div>
   </div>
 
-  <!-- Tokenomics Section -->
+  <!-- Tokenomics -->
   <section id="tokenomics">
-    <div class="section-header">
-      <div class="section-kicker">Token Details</div>
-      <h2 class="section-title">Tokenomics</h2>
-      <p class="section-sub">Simple, transparent, and 100% fair launch on BNB Smart Chain via Four.meme.</p>
+    <div class="sec-head">
+      <div class="sec-kicker">Token Details</div>
+      <h2 class="sec-title">Tokenomics</h2>
+      <p class="sec-sub">Simple, transparent, and 100% fair launch on BNB Smart Chain via Four.meme.</p>
     </div>
 
     <div class="grid-4">
       <div class="card token-card">
-        <h3>$COCOROSHIBA</h3>
+        <h3>$COCORO</h3>
         <p>Token Ticker</p>
       </div>
       <div class="card token-card">
@@ -637,79 +584,70 @@
         <p>Buy / Sell Tax</p>
       </div>
       <div class="card token-card">
-        <h3>Burned LP</h3>
+        <h3>LP Burned</h3>
         <p>Upon PancakeSwap Graduation</p>
       </div>
     </div>
   </section>
 
-  <!-- How to Buy Section -->
-  <section id="how-to-buy">
-    <div class="section-header">
-      <div class="section-kicker">Get Started</div>
-      <h2 class="section-title">How to Buy</h2>
-      <p class="section-sub">Join the CocoroShiba community on Four.meme in 3 simple steps.</p>
+  <!-- Vision -->
+  <section id="vision">
+    <div class="sec-head">
+      <div class="sec-kicker">Our Vision</div>
+      <h2 class="sec-title">Built by the Community</h2>
+      <p class="sec-sub">A transparent meme coin combining clean black-and-gold design with fair launch mechanics.</p>
     </div>
 
     <div class="grid-3">
       <div class="card">
-        <div class="step-num">STEP 01</div>
-        <h3>Create a Wallet</h3>
-        <p>Download MetaMask, Trust Wallet, or Binance Web3 Wallet and switch to the BNB Smart Chain (BEP-20).</p>
+        <div class="step-label">01 • FAIR LAUNCH</div>
+        <h3>Zero Presale, Zero Tax</h3>
+        <p>Launched fairly on Four.meme with 0% buy/sell tax so everyone starts on equal footing.</p>
       </div>
       <div class="card">
-        <div class="step-num">STEP 02</div>
-        <h3>Fund with BNB</h3>
-        <p>Deposit or buy BNB in your wallet to swap for CocoroShiba and cover minimal gas fees.</p>
+        <div class="step-label">02 • TRANSPARENT</div>
+        <h3>Verified on BNB Chain</h3>
+        <p>Open contract on BscScan with liquidity burned forever upon graduation to PancakeSwap.</p>
       </div>
       <div class="card">
-        <div class="step-num">STEP 03</div>
-        <h3>Swap on Four.meme</h3>
-        <p>Open the official Four.meme token page, connect your wallet, and swap BNB for $COCOROSHIBA (0% tax).</p>
+        <div class="step-label">03 • COMMUNITY FIRST</div>
+        <h3>Creative & Organic Growth</h3>
+        <p>Driven by memes, short videos, and an active Telegram and X community.</p>
       </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 34px;">
-      <a href="https://four.meme/en/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" class="btn-pill-gold" style="padding: 13px 30px; font-size: 1rem;">
-        Buy $COCOROSHIBA on Four.meme ↗
-      </a>
     </div>
   </section>
 
-  <!-- Roadmap Section -->
+  <!-- Roadmap -->
   <section id="roadmap">
-    <div class="section-header">
-      <div class="section-kicker">The Journey</div>
-      <h2 class="section-title">Roadmap</h2>
-      <p class="section-sub">Step-by-step path from Four.meme launch to PancakeSwap and beyond.</p>
+    <div class="sec-head">
+      <div class="sec-kicker">The Journey</div>
+      <h2 class="sec-title">Roadmap</h2>
+      <p class="sec-sub">Step-by-step path from Four.meme launch to PancakeSwap and beyond.</p>
     </div>
 
     <div class="grid-3">
       <div class="card roadmap-card">
-        <div class="step-num">PHASE 01</div>
+        <div class="step-label">PHASE 01</div>
         <h3>Launch & Setup</h3>
         <ul>
           <li>Black & Gold Brand Identity</li>
           <li>Official Website (cocoroshiba.com)</li>
           <li>Fair Launch on Four.meme (0% Tax)</li>
           <li>X & Telegram Community Setup</li>
-          <li>Buy Bot & Auto-Forwarding Integration</li>
         </ul>
       </div>
-
       <div class="card roadmap-card">
-        <div class="step-num">PHASE 02</div>
+        <div class="step-label">PHASE 02</div>
         <h3>Trust & Growth</h3>
         <ul>
           <li>BscScan Token Profile & Logo Update</li>
           <li>Meme & Short Video Marketing</li>
           <li>Community Raiding Campaigns</li>
-          <li>Bonding Curve Milestones (25%, 50%, 75%)</li>
+          <li>Bonding Curve Milestones</li>
         </ul>
       </div>
-
       <div class="card roadmap-card">
-        <div class="step-num">PHASE 03</div>
+        <div class="step-label">PHASE 03</div>
         <h3>PancakeSwap & Beyond</h3>
         <ul>
           <li>100% Bonding Curve Completion</li>
@@ -723,4 +661,25 @@
 
   <!-- Footer -->
   <footer>
-    <div class="footer-links
+    <div class="footer-links">
+      <a href="https://x.com/CocoroShibaCoin" target="_blank">X (@CocoroShibaCoin)</a>
+      <a href="https://t.me/RealCocoroShiba" target="_blank">Telegram (@RealCocoroShiba)</a>
+      <a href="https://bscscan.com/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">BscScan</a>
+      <a href="https://four.meme/en/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">Four.meme</a>
+    </div>
+    <p>© 2026 CocoroShiba. Built by the community on BNB Chain.</p>
+  </footer>
+
+  <script>
+    function copyCA() {
+      const ca = document.getElementById("ca-text").innerText;
+      const btn = document.getElementById("copy-btn");
+      navigator.clipboard.writeText(ca).then(() => {
+        btn.innerText = "Copied!";
+        setTimeout(() => { btn.innerText = "Copy"; }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
