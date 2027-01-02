@@ -5,403 +5,533 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CocoroShiba ($COCOROSHIBA) — Official Hub</title>
 
-  <link rel="icon" type="image/jpeg" href="banner.jpeg?v=2" />
-  <link rel="icon" type="image/svg+xml" href="logo.svg?v=2" />
-  <link rel="apple-touch-icon" href="banner.jpeg?v=2" />
+  <link rel="icon" type="image/jpeg" href="banner.jpeg?v=3" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=3" />
+  <link rel="apple-touch-icon" href="banner.jpeg?v=3" />
 
   <style>
     :root {
-      --bg: #070609;
-      --panel: rgba(18, 14, 24, 0.88);
-      --panel-2: rgba(27, 20, 34, 0.94);
-      --gold: #f5c43b;
-      --gold-deep: #d49b1a;
-      --pink: #ff6fb5;
-      --pink-soft: rgba(255, 111, 181, 0.16);
+      --bg-top: #fff6f9;
+      --bg-mid: #fffaf0;
+      --bg-bot: #f7f4fb;
+      --ink: #141218;
+      --muted: #5c5768;
+      --dark-bar: #0c0b0f;
+      --gold: #f0b90b;
+      --gold-soft: #fff2c6;
+      --pink: #ff5ca8;
+      --pink-deep: #ec4899;
+      --pink-soft: #ffe6f2;
       --white: #ffffff;
-      --text: #f7f7fb;
-      --muted: #c6c3d4;
-      --green: #22c55e;
-      --border-gold: rgba(245, 196, 59, 0.34);
-      --border-pink: rgba(255, 111, 181, 0.36);
+      --border: rgba(236, 72, 153, 0.22);
+      --border-gold: rgba(240, 185, 11, 0.45);
+      --green: #16a34a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(245, 196, 59, 0.22), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(255, 111, 181, 0.22), transparent 38%),
-        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.05), transparent 46%),
-        radial-gradient(circle at 82% 86%, rgba(245, 196, 59, 0.15), transparent 42%),
-        radial-gradient(circle at 18% 88%, rgba(255, 111, 181, 0.14), transparent 42%),
-        linear-gradient(160deg, #070609 0%, #140d19 48%, #18120c 100%);
-      background-attachment: fixed;
-      color: var(--text);
+      color: var(--ink);
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255, 92, 168, 0.16), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(240, 185, 11, 0.18), transparent 38%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
       min-height: 100vh;
-      position: relative;
       overflow-x: hidden;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 196, 59, 0.03) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 25%, #000 35%, transparent 88%);
-      z-index: 0;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 18px 64px;
-    }
-
-    .news-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, rgba(245, 196, 59, 0.14), rgba(255, 111, 181, 0.14), rgba(255, 255, 255, 0.06));
-      border: 1px solid var(--border-pink);
-      margin-bottom: 18px;
-      font-size: 12px;
-    }
-    .news-strip strong { color: var(--gold); }
-    .news-strip a {
+    /* Scrolling Coins Ticker (News.CocoroShiba style) */
+    .ticker-wrap {
+      background: var(--dark-bar);
       color: var(--white);
-      text-decoration: none;
-      font-weight: 700;
-      border-bottom: 1px solid var(--pink);
+      border-bottom: 1px solid rgba(255, 92, 168, 0.35);
+      overflow: hidden;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 8px 16px;
+      animation: tickerScroll 32s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(240, 185, 11, 0.25);
+    }
+    .ticker-item img {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .ticker-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #111;
+      background: var(--gold);
+    }
+    .ticker-val { color: var(--gold); }
 
-    header {
+    /* Top Header */
+    .site-header {
+      background: var(--dark-bar);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 111, 181, 0.24);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo-wrap {
-      width: 54px;
-      height: 54px;
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--white); }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      overflow: hidden;
+      object-fit: cover;
       border: 2px solid var(--gold);
-      box-shadow: 0 0 18px rgba(255, 111, 181, 0.35);
-      background: #120e16;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      background: #18141c;
     }
-    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand h1 { font-size: 22px; font-weight: 900; color: var(--white); }
-    .brand h1 span { color: var(--gold); }
-    .brand p { font-size: 12px; color: var(--pink); font-weight: 600; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-title span { color: var(--pink); }
 
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav a {
-      text-decoration: none;
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 14px; }
+    .nav-links a { color: #e5e3ec; text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-dark {
+      background: #1c1922;
       color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 13px;
+      border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 9px;
-      background: var(--panel);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: all 0.2s ease;
+      cursor: pointer;
     }
-    .nav a:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      box-shadow: 0 0 12px rgba(255, 111, 181, 0.25);
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+      color: var(--white);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .banner-container {
+    .container { max-width: 1140px; margin: 0 auto; padding: 26px 18px 64px; }
+
+    /* Hero Card matching News.CocoroShiba */
+    .hero-card {
+      background: linear-gradient(135deg, #ffeef5 0%, #ffffff 50%, #fff4d6 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 16px 38px rgba(236, 72, 153, 0.09);
+    }
+    .hero-pill {
+      display: inline-block;
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--border-gold);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-card h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .hero-card h1 span { color: var(--pink-deep); }
+    .hero-card p {
+      max-width: 680px;
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .ca-pill-box {
+      margin: 22px auto 0;
+      max-width: 720px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .ca-pill-box img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+    .ca-pill-box code { color: var(--ink); font-weight: 600; word-break: break-all; }
+    .btn-copy-pink {
+      background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+      color: var(--white);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .banner-frame {
       margin-top: 22px;
       border-radius: 20px;
       overflow: hidden;
-      border: 1.5px solid var(--border-gold);
-      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48), 0 0 24px rgba(255, 111, 181, 0.14);
-      background: var(--panel-2);
+      border: 2px solid var(--border-gold);
+      background: var(--white);
+      box-shadow: 0 14px 32px rgba(20, 18, 24, 0.08);
     }
-    .banner-img-box {
+    .banner-frame img {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #09070c;
-      overflow: hidden;
-    }
-    .banner-img-box img {
-      width: 100%;
-      height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .hero-body {
-      padding: 24px;
-      background: linear-gradient(180deg, rgba(18, 14, 24, 0.94), rgba(26, 18, 32, 0.98));
-      border-top: 1px solid var(--border-pink);
-    }
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--white);
-      background: linear-gradient(90deg, rgba(245, 196, 59, 0.25), rgba(255, 111, 181, 0.25));
-      border: 1px solid var(--border-pink);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .hero-body h2 { font-size: 30px; font-weight: 900; margin-bottom: 10px; color: var(--white); }
-    .hero-body h2 span { color: var(--gold); }
-    .hero-body p { color: var(--muted); max-width: 760px; font-size: 15px; }
-
-    .ca-bar {
-      margin-top: 18px;
+    .section-head {
+      margin: 34px 0 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      background: rgba(8, 7, 11, 0.85);
-      border: 1px solid var(--border-gold);
-      padding: 10px 16px;
-      border-radius: 11px;
-      font-size: 13px;
     }
-    .ca-bar strong { color: var(--pink); }
-    .ca-bar code { color: var(--gold); font-weight: 600; word-break: break-all; font-family: monospace; }
-    .btn {
-      background: linear-gradient(90deg, var(--gold), #ffe07d);
-      color: #100b14;
-      border: none;
-      font-weight: 800;
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .btn:hover { filter: brightness(1.08); }
+    .section-title { font-size: 20px; font-weight: 800; color: var(--ink); }
 
-    .section-title {
-      margin: 34px 0 14px;
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .section-title::before {
-      content: "";
-      width: 6px;
-      height: 20px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, var(--gold), var(--pink));
-    }
-
-    .grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
     }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border-gold);
+    .hub-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
       border-radius: 16px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      backdrop-filter: blur(10px);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 8px 22px rgba(20, 18, 24, 0.05);
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--pink); }
-    .badge {
+    .badge-live {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--green);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.16);
-      color: var(--green);
       width: fit-content;
-      border: 1px solid rgba(34, 197, 94, 0.35);
     }
-    .card h3 { font-size: 18px; margin-bottom: 6px; color: var(--white); }
-    .card p { font-size: 13px; color: var(--muted); }
-    .card a.link { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13px; }
-    .card a.link:hover { color: var(--pink); }
+    .hub-card h3 { font-size: 18px; margin-top: 8px; }
+    .hub-card p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .hub-card a { color: var(--pink-deep); text-decoration: none; font-weight: 700; font-size: 13.5px; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 9px; }
     .chip {
-      background: var(--panel);
-      border: 1px solid var(--border-pink);
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 13px;
-      color: var(--white);
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s ease;
     }
-    a.chip:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(245, 196, 59, 0.1);
-    }
+    a.chip:hover { border-color: var(--pink-deep); color: var(--pink-deep); }
     .chip-vote {
-      border-color: var(--gold);
-      background: linear-gradient(90deg, rgba(245, 196, 59, 0.18), rgba(255, 111, 181, 0.18));
+      background: linear-gradient(90deg, var(--gold-soft), var(--pink-soft));
+      border-color: var(--border-gold);
     }
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
     .info-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
     }
-    .info-box span { display: block; font-size: 11px; color: var(--muted); }
-    .info-box strong { font-size: 15px; color: var(--gold); }
+    .info-box span { display: block; font-size: 11.5px; color: var(--muted); }
+    .info-box strong { font-size: 15px; color: var(--ink); }
 
     .disclaimer {
-      margin-top: 26px;
-      background: var(--panel);
-      border: 1px solid var(--border-pink);
+      margin-top: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--pink-deep);
       border-radius: 14px;
       padding: 16px 18px;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
     }
-    .disclaimer strong { color: var(--pink); }
+    .disclaimer strong { color: var(--ink); }
+
+    /* Roadmap & Anti-Scam Notice adapted to Gold/Pink/White/Black */
+    .cs-section {
+      background: linear-gradient(180deg, #fff8fb 0%, #fffdf6 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      color: var(--ink);
+      padding: 40px 22px;
+      margin-top: 34px;
+      box-shadow: 0 14px 34px rgba(20, 18, 24, 0.06);
+    }
+    .cs-container { max-width: 1100px; margin: 0 auto; }
+    .cs-header { text-align: center; margin-bottom: 32px; }
+    .cs-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #7c5800;
+      border: 1px solid var(--border-gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .cs-title { font-size: 32px; font-weight: 900; }
+    .cs-title span { color: var(--pink-deep); }
+    .cs-subtitle { color: var(--muted); max-width: 640px; margin: 8px auto 0; font-size: 15px; }
+
+    .cs-roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .cs-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .cs-quarter {
+      display: inline-block;
+      background: var(--dark-bar);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .cs-card-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .cs-list { padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .cs-list li { margin-bottom: 6px; }
+    .cs-list code { color: var(--pink-deep); background: var(--pink-soft); padding: 1px 5px; border-radius: 4px; }
+
+    .cs-security-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .cs-security-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .cs-warning-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--gold-soft); border: 1px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .cs-security-title { font-size: 20px; font-weight: 800; }
+    .cs-security-desc { font-size: 13.5px; color: var(--muted); }
+    .cs-contract-box {
+      background: #fff9fb; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;
+    }
+    .cs-contract-label { font-size: 12px; font-weight: 800; color: var(--pink-deep); margin-bottom: 6px; }
+    .cs-contract-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .cs-contract-row code { font-size: 13.5px; color: var(--ink); word-break: break-all; }
+    .cs-copy-btn {
+      background: var(--dark-bar); color: var(--gold); border: none;
+      padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .cs-security-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .cs-sec-item { background: #fcfbfe; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .cs-sec-item strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .cs-sec-item span, .cs-links { font-size: 13px; color: var(--muted); }
+    .cs-links a { color: var(--pink-deep); text-decoration: none; font-weight: 700; }
 
     footer {
       margin-top: 34px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 111, 181, 0.24);
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--dark-bar);
+      color: #d6d3e0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 12.5px;
     }
-    footer a { color: var(--white); text-decoration: none; margin-right: 12px; }
-    footer a:hover { color: var(--gold); }
+    footer a { color: var(--gold); text-decoration: none; margin-right: 12px; }
+
+    @media (max-width: 768px) {
+      .cs-roadmap-grid, .cs-security-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="news-strip">
-      <span><strong>ECOSYSTEM LIVE:</strong> 0% Tax · 100% Organic · BNB Smart Chain</span>
-      <a href="https://news.cocoroshiba.com" target="_blank" rel="noopener">Read news.cocoroshiba.com →</a>
-    </div>
+  <!-- Scrolling Coin Ticker -->
+  <div class="ticker-wrap" aria-label="Live market ticker">
+    <div class="ticker-track">
+      <span class="ticker-item"><img src="logo.svg?v=3" alt="" onerror="this.style.display='none'" /> $COCOROSHIBA · 0% Tax <span class="ticker-val">BSC</span></span>
+      <span class="ticker-item"><span class="ticker-dot">₿</span> BTC <span class="ticker-val" id="t-btc">$94,200</span></span>
+      <span class="ticker-item"><span class="ticker-dot">Ξ</span> ETH <span class="ticker-val" id="t-eth">$3,380</span></span>
+      <span class="ticker-item"><span class="ticker-dot">◆</span> BNB <span class="ticker-val" id="t-bnb">$705.00</span></span>
+      <span class="ticker-item"><span class="ticker-dot">◎</span> SOL <span class="ticker-val" id="t-sol">$212.00</span></span>
+      <span class="ticker-item"><span class="ticker-dot">Ð</span> DOGE <span class="ticker-val" id="t-doge">$0.38</span></span>
+      <span class="ticker-item"><span class="ticker-dot">✕</span> XRP <span class="ticker-val" id="t-xrp">$2.35</span></span>
 
-    <header>
-      <div class="brand">
-        <div class="brand-logo-wrap">
-          <img
-            id="brand-logo"
-            src="logo.svg?v=2"
-            data-fallbacks="logo.jpeg?v=2,logo.jpg?v=2,logo.png?v=2,logo?v=2,logo.svg.svg?v=2"
-            alt="CocoroShiba Logo"
-            onerror="handleLogoError(this)"
-          />
-        </div>
-        <div>
-          <h1>CocoroShiba <span>($COCOROSHIBA)</span></h1>
-          <p>BNB Smart Chain · Official Ecosystem Hub</p>
-        </div>
-      </div>
-      <nav class="nav">
+      <span class="ticker-item"><img src="logo.svg?v=3" alt="" onerror="this.style.display='none'" /> $COCOROSHIBA · 0% Tax <span class="ticker-val">BSC</span></span>
+      <span class="ticker-item"><span class="ticker-dot">₿</span> BTC <span class="ticker-val">$94,200</span></span>
+      <span class="ticker-item"><span class="ticker-dot">Ξ</span> ETH <span class="ticker-val">$3,380</span></span>
+      <span class="ticker-item"><span class="ticker-dot">◆</span> BNB <span class="ticker-val">$705.00</span></span>
+      <span class="ticker-item"><span class="ticker-dot">◎</span> SOL <span class="ticker-val">$212.00</span></span>
+      <span class="ticker-item"><span class="ticker-dot">Ð</span> DOGE <span class="ticker-val">$0.38</span></span>
+      <span class="ticker-item"><span class="ticker-dot">✕</span> XRP <span class="ticker-val">$2.35</span></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://cocoroshiba.com">
+        <img
+          class="brand-logo"
+          src="logo.svg?v=3"
+          data-fallbacks="logo.jpeg?v=3,logo.jpg?v=3,logo.png?v=3,logo?v=3,logo.svg.svg?v=3"
+          alt="CocoroShiba Logo"
+          onerror="handleLogoError(this)"
+        />
+        <span class="brand-title">CocoroShiba<span>.Hub</span></span>
+      </a>
+
+      <nav class="nav-links">
         <a href="https://news.cocoroshiba.com" target="_blank" rel="noopener">News</a>
         <a href="https://swap.cocoroshiba.com" target="_blank" rel="noopener">Swap</a>
         <a href="https://sundex.cocoroshiba.com" target="_blank" rel="noopener">SunDex</a>
         <a href="https://t.me/RealCocoroShiba" target="_blank" rel="noopener">Telegram</a>
         <a href="https://x.com/CocoroShibaCoin" target="_blank" rel="noopener">X</a>
       </nav>
-    </header>
 
-    <section class="banner-container">
-      <div class="banner-img-box">
-        <img
-          src="banner.jpeg?v=2"
-          data-fallbacks="banner.jpg?v=2,banner.png?v=2,Banner.jpeg?v=2,Banner.jpg?v=2"
-          alt="CocoroShiba Official Banner with Top 100 Coins"
-          onerror="handleBannerError(this)"
-        />
+      <div class="header-actions">
+        <button class="btn-dark" id="header-copy-btn" onclick="copyCA('header-copy-btn')">Copy CA</button>
+        <a class="btn-pink" href="https://news.cocoroshiba.com" target="_blank" rel="noopener">News Site →</a>
       </div>
-      <div class="hero-body">
-        <span class="tag">0% Tax · 100% Organic · No Paid Shillers</span>
-        <h2>One Hub for Every <span>CocoroShiba</span> Platform</h2>
-        <p>
-          Access our news desk, swap interface, onchain market analytics dashboard, verified trackers, and community channels from one official domain.
-        </p>
-        <div class="ca-bar">
-          <strong>Contract (BSC):</strong>
-          <code id="ca">0xe13528fcccc3306d3accfef436236fe780ab4444</code>
-          <button class="btn" id="copy-btn" onclick="copyCA()">Copy CA</button>
-        </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <span class="hero-pill">BNB Smart Chain · 0% Tax · 100% Organic</span>
+      <h1>Official Ecosystem Hub for <span>CocoroShiba</span></h1>
+      <p>
+        Unified portal connecting News, Swap, SunDex market analytics, verified trackers, and organic community channels.
+      </p>
+      <div class="ca-pill-box">
+        <img src="logo.svg?v=3" alt="Logo" onerror="this.style.display='none'" />
+        <strong>$COCOROSHIBA Contract:</strong>
+        <code id="ca">0xe13528fcccc3306d3accfef436236fe780ab4444</code>
+        <button class="btn-copy-pink" id="hero-copy-btn" onclick="copyCA('hero-copy-btn')">Copy</button>
       </div>
     </section>
 
-    <h3 class="section-title">Official Websites &amp; Apps</h3>
-    <section class="grid">
-      <div class="card">
+    <div class="banner-frame">
+      <img
+        src="banner.jpeg?v=3"
+        data-fallbacks="banner.jpg?v=3,banner.png?v=3,Banner.jpeg?v=3,Banner.jpg?v=3"
+        alt="CocoroShiba Official Banner"
+        onerror="handleBannerError(this)"
+      />
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">Official Websites &amp; Apps</h2>
+    </div>
+    <section class="grid-3">
+      <div class="hub-card">
         <div>
-          <span class="badge">LIVE</span>
-          <h3 style="margin-top:10px;">CocoroShiba News</h3>
+          <span class="badge-live">LIVE</span>
+          <h3>CocoroShiba News</h3>
           <p>English articles, wallet guides, listing updates, and ecosystem coverage.</p>
         </div>
-        <a class="link" href="https://news.cocoroshiba.com" target="_blank" rel="noopener">Open news.cocoroshiba.com →</a>
+        <a href="https://news.cocoroshiba.com" target="_blank" rel="noopener">Open news.cocoroshiba.com →</a>
       </div>
 
-      <div class="card">
+      <div class="hub-card">
         <div>
-          <span class="badge">LIVE</span>
-          <h3 style="margin-top:10px;">CocoroShiba Swap</h3>
+          <span class="badge-live">LIVE</span>
+          <h3>CocoroShiba Swap</h3>
           <p>Web-based token swapping interface on BNB Smart Chain.</p>
         </div>
-        <a class="link" href="https://swap.cocoroshiba.com" target="_blank" rel="noopener">Open swap.cocoroshiba.com →</a>
+        <a href="https://swap.cocoroshiba.com" target="_blank" rel="noopener">Open swap.cocoroshiba.com →</a>
       </div>
 
-      <div class="card">
+      <div class="hub-card">
         <div>
-          <span class="badge">LIVE</span>
-          <h3 style="margin-top:10px;">CocoroShiba.SunDex</h3>
+          <span class="badge-live">LIVE</span>
+          <h3>CocoroShiba.SunDex</h3>
           <p>Onchain market spy dashboard with live BNB pricing, screener, and funds preview.</p>
         </div>
-        <a class="link" href="https://sundex.cocoroshiba.com" target="_blank" rel="noopener">Open sundex.cocoroshiba.com →</a>
+        <a href="https://sundex.cocoroshiba.com" target="_blank" rel="noopener">Open sundex.cocoroshiba.com →</a>
       </div>
     </section>
 
-    <h3 class="section-title">Trackers &amp; Listings</h3>
+    <div class="section-head">
+      <h2 class="section-title">Trackers &amp; Listings</h2>
+    </div>
     <section class="chips">
       <a class="chip" href="https://bscscan.com/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" rel="noopener">BscScan Verified ↗</a>
       <a class="chip" href="https://www.dextools.io/app/bnb/pair-explorer/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" rel="noopener">DEXTools ↗</a>
@@ -410,13 +540,17 @@
       <span class="chip">OKX Wallet</span>
     </section>
 
-    <h3 class="section-title">🗳 Vote Daily to Support Us</h3>
+    <div class="section-head">
+      <h2 class="section-title">🗳 Vote Daily to Support Us</h2>
+    </div>
     <section class="chips">
       <a class="chip chip-vote" href="https://coinmun.com/coins/cocoroshiba" target="_blank" rel="noopener">Coinmun ↗</a>
       <a class="chip chip-vote" href="https://coinmooner.com/coins/cocoroshiba-cocoroshiba" target="_blank" rel="noopener">CoinMooner ↗</a>
     </section>
 
-    <h3 class="section-title">Core Principles</h3>
+    <div class="section-head">
+      <h2 class="section-title">Core Principles</h2>
+    </div>
     <section class="info-grid">
       <div class="info-box"><span>Tax Structure</span><strong>0% Buy / Sell Tax</strong></div>
       <div class="info-box"><span>Launch</span><strong>Four.meme Fair Launch</strong></div>
@@ -428,6 +562,102 @@
       <strong>About &amp; Disclaimer:</strong> CocoroShiba ($COCOROSHIBA) is a community-driven BEP-20 token project on BNB Smart Chain. Nothing on this site is financial or investment advice. Always verify the official contract address before interacting with any wallet or DEX.
     </section>
 
+    <!-- CocoroShiba Roadmap 2027 & Anti-Scam Notice -->
+    <section id="roadmap-security" class="cs-section">
+      <div class="cs-container">
+        <div class="cs-header">
+          <span class="cs-badge">100% FAIR LAUNCH • 0% TAX • ORGANIC GROWTH</span>
+          <h2 class="cs-title">2027 <span>Roadmap</span></h2>
+          <p class="cs-subtitle">Building lasting utility and global community trust around $COCOROSHIBA on BNB Smart Chain.</p>
+        </div>
+
+        <div class="cs-roadmap-grid">
+          <div class="cs-card">
+            <div class="cs-quarter">Q1 2027</div>
+            <h3 class="cs-card-title">Foundation &amp; Ecosystem Hub</h3>
+            <ul class="cs-list">
+              <li>Consolidate brand identity across <code>cocoroshiba.com</code>, <code>news.cocoroshiba.com</code>, and <code>sundex.cocoroshiba.com</code>.</li>
+              <li>Maintain verified BscScan profile and active tracking on DEXTools, Defined.fi, Ave.ai, Coinmun, CoinMooner, and OKX Wallet.</li>
+              <li>Publish transparent weekly development recaps on <code>news.cocoroshiba.com</code>.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card">
+            <div class="cs-quarter">Q2 2027</div>
+            <h3 class="cs-card-title">Utility &amp; Global Accessibility</h3>
+            <ul class="cs-list">
+              <li>Upgrade <code>swap.cocoroshiba.com</code> / SunDex with live price feeds, holder stats, and clean UX.</li>
+              <li>Expand multilingual resources (English, Chinese, Khmer) to welcome global holders safely.</li>
+              <li>Launch official community media assets (Telegram Sticker Pack &amp; Brand Kit).</li>
+            </ul>
+          </div>
+
+          <div class="cs-card">
+            <div class="cs-quarter">Q3 2027</div>
+            <h3 class="cs-card-title">Organic Growth &amp; Milestones</h3>
+            <ul class="cs-list">
+              <li>Host community meme and art contests on Telegram and X (<code>@CocoroShibaCoin</code>).</li>
+              <li>Strengthen organic liquidity depth and long-term holder education on BSC security.</li>
+              <li>Explore open-source collaborations and genuine Web3 platform integrations.</li>
+            </ul>
+          </div>
+
+          <div class="cs-card">
+            <div class="cs-quarter">Q4 2027</div>
+            <h3 class="cs-card-title">Sustainability &amp; Long-Term Vision</h3>
+            <ul class="cs-list">
+              <li>Review 2027 milestones openly with the community and publish the 2028 strategic roadmap.</li>
+              <li>Continue building lasting utility tools around the CocoroShiba ecosystem.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-security-card">
+          <div class="cs-security-header">
+            <div class="cs-warning-icon">⚠️</div>
+            <div>
+              <h3 class="cs-security-title">Official Security &amp; Anti-Scam Notice</h3>
+              <p class="cs-security-desc">Always verify contract addresses and links before interacting.</p>
+            </div>
+          </div>
+
+          <div class="cs-contract-box">
+            <div class="cs-contract-label">Only Official Contract (BNB Smart Chain)</div>
+            <div class="cs-contract-row">
+              <code id="csContractAddr">0xe13528fcccc3306d3accfef436236fe780ab4444</code>
+              <button type="button" class="cs-copy-btn" onclick="copyCsContract(this)">Copy CA</button>
+            </div>
+          </div>
+
+          <div class="cs-security-grid">
+            <div class="cs-sec-item">
+              <strong>0% Buy / 0% Sell Tax</strong>
+              <span>Fair launched on Four.meme with zero hidden fees.</span>
+            </div>
+            <div class="cs-sec-item">
+              <strong>No Paid Promotions</strong>
+              <span>We never pay shillers, promo groups, or volume bots. Anyone selling "official promos" is a scammer.</span>
+            </div>
+            <div class="cs-sec-item">
+              <strong>Admins Never DM First</strong>
+              <span>We will never ask for your seed phrase, private key, or funds.</span>
+            </div>
+            <div class="cs-sec-item">
+              <strong>Official Channels Only</strong>
+              <div class="cs-links">
+                <a href="https://cocoroshiba.com" target="_blank" rel="noopener">Website</a> •
+                <a href="https://news.cocoroshiba.com" target="_blank" rel="noopener">News</a> •
+                <a href="https://swap.cocoroshiba.com" target="_blank" rel="noopener">Swap</a> •
+                <a href="https://sundex.cocoroshiba.com" target="_blank" rel="noopener">SunDex</a> •
+                <a href="https://x.com/CocoroShibaCoin" target="_blank" rel="noopener">X</a> •
+                <a href="https://t.me/RealCocoroShiba" target="_blank" rel="noopener">Telegram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <div>© 2027 CocoroShiba ($COCOROSHIBA). Always verify the contract address.</div>
       <div>
@@ -437,7 +667,7 @@
         <a href="https://sundex.cocoroshiba.com">sundex.cocoroshiba.com</a>
       </div>
     </footer>
-  </div>
+  </main>
 
   <script>
     function handleLogoError(img) {
@@ -447,7 +677,7 @@
         img.dataset.fallbacks = list.join(',');
         img.src = next;
       } else {
-        img.outerHTML = '<span style="font-weight:900;font-size:18px;color:#f5c43b;">CS</span>';
+        img.style.display = 'none';
       }
     }
 
@@ -460,16 +690,45 @@
       }
     }
 
-    function copyCA() {
+    function copyCA(btnId) {
       const ca = document.getElementById('ca').textContent.trim();
       navigator.clipboard?.writeText(ca);
-      const btn = document.getElementById('copy-btn');
+      const btn = document.getElementById(btnId);
       if (btn) {
-        const old = btn.textContent;
+        const prev = btn.textContent;
         btn.textContent = 'Copied';
-        setTimeout(() => { btn.textContent = old; }, 1500);
+        setTimeout(() => { btn.textContent = prev; }, 1500);
       }
     }
+
+    function copyCsContract(btn) {
+      const addr = document.getElementById("csContractAddr").textContent.trim();
+      navigator.clipboard.writeText(addr).then(function() {
+        const originalText = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(function() { btn.textContent = originalText; }, 2000);
+      }).catch(function() {
+        alert("Contract Address: " + addr);
+      });
+    }
+
+    async function syncTickerPrices() {
+      try {
+        const url = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,dogecoin,ripple&vs_currencies=usd';
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const d = await res.json();
+        const fmt = (n) => '$' + Number(n).toLocaleString(undefined, { maximumFractionDigits: n < 5 ? 4 : 0 });
+        if (d.bitcoin?.usd) document.getElementById('t-btc').textContent = fmt(d.bitcoin.usd);
+        if (d.ethereum?.usd) document.getElementById('t-eth').textContent = fmt(d.ethereum.usd);
+        if (d.binancecoin?.usd) document.getElementById('t-bnb').textContent = '$' + Number(d.binancecoin.usd).toFixed(2);
+        if (d.solana?.usd) document.getElementById('t-sol').textContent = fmt(d.solana.usd);
+        if (d.dogecoin?.usd) document.getElementById('t-doge').textContent = fmt(d.dogecoin.usd);
+        if (d.ripple?.usd) document.getElementById('t-xrp').textContent = fmt(d.ripple.usd);
+      } catch (_) {}
+    }
+    syncTickerPrices();
+    setInterval(syncTickerPrices, 60000);
   </script>
 </body>
 </html>
