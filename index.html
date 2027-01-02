@@ -29,9 +29,14 @@
       gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img {
+    .brand-logo-wrap {
       width: 48px; height: 48px; border-radius: 50%;
-      object-fit: cover; border: 2px solid var(--gold);
+      overflow: hidden; border: 2px solid var(--gold);
+      background: #141418; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .brand h1 { font-size: 20px; font-weight: 800; }
     .brand h1 span { color: var(--gold); }
@@ -105,7 +110,15 @@
   <div class="container">
     <header>
       <div class="brand">
-        <img src="logo.jpeg" alt="CocoroShiba Logo" />
+        <div class="brand-logo-wrap">
+          <img
+            id="brand-logo"
+            src="logo.svg"
+            data-fallbacks="logo.jpeg,logo.jpg,logo.png,logo,logo.svg.svg"
+            alt="CocoroShiba Logo"
+            onerror="handleLogoError(this)"
+          />
+        </div>
         <div>
           <h1>CocoroShiba <span>($COCOROSHIBA)</span></h1>
           <p>BNB Smart Chain · Official Ecosystem Hub</p>
@@ -183,6 +196,17 @@
   </div>
 
   <script>
+    function handleLogoError(img) {
+      const list = (img.dataset.fallbacks || '').split(',').filter(Boolean);
+      const next = list.shift();
+      if (next) {
+        img.dataset.fallbacks = list.join(',');
+        img.src = next;
+      } else {
+        img.outerHTML = '<span style="font-weight:900;font-size:18px;color:#f0b90b;">CS</span>';
+      }
+    }
+
     function copyCA() {
       const ca = document.getElementById('ca').textContent.trim();
       navigator.clipboard?.writeText(ca);
