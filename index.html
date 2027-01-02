@@ -35,9 +35,7 @@
       background: #141418; display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
-    .brand-logo-wrap img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand h1 { font-size: 20px; font-weight: 800; }
     .brand h1 span { color: var(--gold); }
     .brand p { font-size: 12px; color: var(--muted); }
@@ -86,9 +84,7 @@
     }
     .card h3 { font-size: 17px; margin-bottom: 6px; }
     .card p { font-size: 13px; color: var(--muted); }
-    .card a.link {
-      color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13px;
-    }
+    .card a.link { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13px; }
     .info-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
     }
@@ -98,8 +94,18 @@
     }
     .info-box span { display: block; font-size: 11px; color: var(--muted); }
     .info-box strong { font-size: 15px; color: var(--gold); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--panel); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 999px; font-size: 13px; color: var(--text);
+    }
+    .disclaimer {
+      margin-top: 24px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px; font-size: 13px; color: var(--muted);
+    }
+    .disclaimer strong { color: var(--gold); }
     footer {
-      margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
       font-size: 12px; color: var(--muted);
     }
@@ -137,7 +143,7 @@
       <span class="tag">0% Tax · 100% Organic · No Paid Shillers</span>
       <h2>One Hub for Every CocoroShiba Platform</h2>
       <p>
-        Access our news desk, swap interface, onchain market analytics dashboard, and verified community channels from a single official domain.
+        Access our news desk, swap interface, onchain market analytics dashboard, verified trackers, and community channels from one official domain.
       </p>
       <div class="ca-bar">
         <strong>Contract (BSC):</strong>
@@ -176,12 +182,27 @@
       </div>
     </section>
 
+    <h3 class="section-title">Trackers &amp; Listings</h3>
+    <section class="chips">
+      <span class="chip">BscScan Verified</span>
+      <span class="chip">DEXTools</span>
+      <span class="chip">Defined.fi</span>
+      <span class="chip">Ave.ai</span>
+      <span class="chip">Coinmun</span>
+      <span class="chip">CoinMooner</span>
+      <span class="chip">OKX Wallet</span>
+    </section>
+
     <h3 class="section-title">Core Principles</h3>
     <section class="info-grid">
       <div class="info-box"><span>Tax Structure</span><strong>0% Buy / Sell Tax</strong></div>
       <div class="info-box"><span>Launch</span><strong>Four.meme Fair Launch</strong></div>
       <div class="info-box"><span>Growth</span><strong>Organic Community</strong></div>
       <div class="info-box"><span>Verification</span><strong>BscScan Verified</strong></div>
+    </section>
+
+    <section class="disclaimer">
+      <strong>About &amp; Disclaimer:</strong> CocoroShiba ($COCOROSHIBA) is a community-driven BEP-20 token project on BNB Smart Chain. Nothing on this site is financial or investment advice. Always verify the official contract address before interacting with any wallet or DEX.
     </section>
 
     <footer>
