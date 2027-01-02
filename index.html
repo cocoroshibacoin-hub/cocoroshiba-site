@@ -6,213 +6,213 @@
   <title>CocoroShiba ($COCOROSHIBA) — Official Hub</title>
   <style>
     :root {
-      --bg: #070709;
-      --panel: rgba(20, 20, 26, 0.88);
-      --panel-2: rgba(28, 28, 36, 0.92);
-      --border: rgba(240, 185, 11, 0.28);
-      --border-pink: rgba(255, 105, 180, 0.35);
+      --bg: #08070b;
+      --panel: rgba(18, 15, 23, 0.88);
+      --panel-2: rgba(28, 22, 36, 0.94);
       --gold: #f0b90b;
+      --gold-light: #ffd700;
       --pink: #ff69b4;
-      --white: #f9fafb;
-      --muted: #b5b8c5;
-      --green: #22c55e;
+      --pink-glow: #ff85c0;
+      --white: #ffffff;
+      --text: #f8f9fa;
+      --muted: #c8c9d4;
+      --green: #00e676;
+      --border-gold: rgba(240, 185, 11, 0.35);
+      --border-pink: rgba(255, 105, 180, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(240, 185, 11, 0.16), transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(255, 105, 180, 0.16), transparent 36%),
-        radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.05), transparent 45%),
-        radial-gradient(circle at 82% 85%, rgba(240, 185, 11, 0.12), transparent 40%),
-        linear-gradient(135deg, #070709 0%, #110d14 50%, #0b0a08 100%);
+        radial-gradient(circle at 10% 15%, rgba(240, 185, 11, 0.22), transparent 42%),
+        radial-gradient(circle at 90% 15%, rgba(255, 105, 180, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06), transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(240, 185, 11, 0.16), transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(255, 105, 180, 0.16), transparent 45%),
+        linear-gradient(135deg, #08070b 0%, #150f1b 45%, #1c150c 80%, #08070b 100%);
       background-attachment: fixed;
-      color: var(--white);
+      color: var(--text);
       font-family: Inter, system-ui, -apple-system, sans-serif;
       line-height: 1.5;
       min-height: 100vh;
     }
-    .container { max-width: 1080px; margin: 0 auto; padding: 24px 18px 56px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 64px; }
+    
     header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 14px; padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 14px; padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 105, 180, 0.2);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo-wrap {
-      width: 50px; height: 50px; border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 14px rgba(255, 105, 180, 0.35);
-      background: #141418; display: flex; align-items: center; justify-content: center;
+      width: 54px; height: 54px; border-radius: 50%;
+      overflow: hidden; border: 2.5px solid var(--gold);
+      box-shadow: 0 0 16px rgba(255, 105, 180, 0.4);
+      background: #110f15; display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
     .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand h1 { font-size: 20px; font-weight: 800; color: var(--white); }
+    .brand h1 { font-size: 22px; font-weight: 800; color: var(--white); text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
     .brand h1 span { color: var(--gold); }
-    .brand p { font-size: 12px; color: var(--pink); font-weight: 500; }
+    .brand p { font-size: 12px; color: var(--pink); font-weight: 600; letter-spacing: 0.05em; }
+    
     .nav { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav a {
-      text-decoration: none; color: var(--white); font-size: 13px;
-      padding: 8px 13px; border-radius: 8px; background: var(--panel);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: all 0.2s ease;
+      text-decoration: none; color: var(--white); font-size: 13px; font-weight: 600;
+      padding: 8px 14px; border-radius: 8px; background: var(--panel);
+      border: 1px solid rgba(255, 105, 180, 0.25);
+      transition: all 0.25s ease;
     }
     .nav a:hover {
-      border-color: var(--pink);
+      border-color: var(--gold);
       color: var(--gold);
-      box-shadow: 0 0 10px rgba(255, 105, 180, 0.25);
+      box-shadow: 0 0 12px rgba(240, 185, 11, 0.35);
+      transform: translateY(-1px);
     }
 
-    /* Banner Hero Section */
-    .banner-card {
+    /* Banner Hero Container */
+    .banner-container {
       margin-top: 24px;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: linear-gradient(135deg, rgba(240,185,11,0.12), rgba(255,105,180,0.12), rgba(255,255,255,0.04));
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 36px rgba(255, 105, 180, 0.15), 0 0 20px rgba(240, 185, 11, 0.15);
+      background: var(--panel-2);
     }
-    .banner-visual {
+    .banner-img-box {
       width: 100%;
-      aspect-ratio: 16 / 6;
-      min-height: 200px;
-      max-height: 320px;
+      aspect-ratio: 16 / 9;
       position: relative;
-      background:
-        radial-gradient(circle at 20% 50%, rgba(240, 185, 11, 0.35), transparent 50%),
-        radial-gradient(circle at 80% 45%, rgba(255, 105, 180, 0.35), transparent 50%),
-        linear-gradient(135deg, #0b0b0f 0%, #1c121b 50%, #19150b 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #000;
       overflow: hidden;
     }
-    .banner-visual img {
+    .banner-img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .banner-fallback-text {
-      text-align: center;
-      padding: 20px;
-      display: none;
-    }
-    .banner-fallback-text h2 {
-      font-size: clamp(26px, 5vw, 44px);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      background: linear-gradient(90deg, var(--gold), var(--white), var(--pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .banner-fallback-text p {
-      color: var(--white);
-      font-size: 14px;
-      margin-top: 6px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
+    
     .hero-body {
       padding: 26px 24px;
-      background: var(--panel);
-      border-top: 1px solid var(--border-pink);
+      background: linear-gradient(180deg, rgba(18, 15, 23, 0.95), rgba(28, 22, 36, 0.98));
+      border-top: 1px solid rgba(255, 105, 180, 0.3);
     }
     .tag {
-      display: inline-block; font-size: 12px; font-weight: 600;
+      display: inline-block; font-size: 12px; font-weight: 700;
       color: var(--white);
-      background: linear-gradient(90deg, rgba(240,185,11,0.22), rgba(255,105,180,0.22));
-      border: 1px solid rgba(255, 105, 180, 0.4);
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+      background: linear-gradient(90deg, rgba(240, 185, 11, 0.3), rgba(255, 105, 180, 0.3));
+      border: 1px solid var(--pink);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.2);
     }
     .hero-body h2 { font-size: 30px; font-weight: 900; margin-bottom: 10px; color: var(--white); }
-    .hero-body h2 span { color: var(--gold); }
-    .hero-body p { color: var(--muted); max-width: 720px; font-size: 15px; }
+    .hero-body h2 span { color: var(--gold); text-shadow: 0 0 10px rgba(240,185,11,0.3); }
+    .hero-body p { color: var(--muted); max-width: 760px; font-size: 15px; }
+    
     .ca-bar {
       margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      background: rgba(11, 11, 14, 0.85);
-      border: 1px solid var(--border);
-      padding: 10px 14px; border-radius: 10px; font-size: 13px;
+      background: rgba(10, 8, 14, 0.85);
+      border: 1px solid var(--border-gold);
+      padding: 10px 16px; border-radius: 10px; font-size: 13px;
+      box-shadow: inset 0 0 12px rgba(240, 185, 11, 0.1);
     }
-    .ca-bar code { color: var(--gold); word-break: break-all; }
+    .ca-bar strong { color: var(--pink); }
+    .ca-bar code { color: var(--gold); font-weight: 600; word-break: break-all; font-family: monospace; }
     .btn {
       background: linear-gradient(90deg, var(--gold), #ffca28);
-      color: #111; border: none; font-weight: 800;
+      color: #0b070e; border: none; font-weight: 800;
       padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 12px rgba(240, 185, 11, 0.3);
     }
-    .btn:hover { filter: brightness(1.08); }
+    .btn:hover {
+      filter: brightness(1.15);
+      transform: scale(1.02);
+      box-shadow: 0 0 16px rgba(240, 185, 11, 0.5);
+    }
 
     .section-title {
-      margin: 30px 0 14px; font-size: 18px; font-weight: 800;
+      margin: 36px 0 16px; font-size: 19px; font-weight: 800;
       color: var(--white);
       display: flex; align-items: center; gap: 8px;
     }
     .section-title::before {
       content: "";
       display: inline-block;
-      width: 6px; height: 18px;
+      width: 6px; height: 20px;
       border-radius: 4px;
       background: linear-gradient(180deg, var(--gold), var(--pink));
+      box-shadow: 0 0 8px var(--pink);
     }
+
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
     }
     .card {
       background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
+      border: 1px solid var(--border-gold);
+      border-radius: 16px; padding: 20px;
       display: flex; flex-direction: column;
-      justify-content: space-between; gap: 14px;
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      justify-content: space-between; gap: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
     }
     .card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: var(--pink);
+      box-shadow: 0 8px 24px rgba(255, 105, 180, 0.25);
     }
     .badge {
-      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: rgba(34,197,94,0.16); color: var(--green); width: fit-content;
-      border: 1px solid rgba(34,197,94,0.3);
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(0, 230, 118, 0.15); color: var(--green); width: fit-content;
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      box-shadow: 0 0 8px rgba(0, 230, 118, 0.2);
     }
-    .card h3 { font-size: 17px; margin-bottom: 6px; color: var(--white); }
+    .card h3 { font-size: 18px; margin-bottom: 6px; color: var(--white); }
     .card p { font-size: 13px; color: var(--muted); }
     .card a.link { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13px; }
-    .card a.link:hover { color: var(--pink); }
-
-    .info-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
-    }
-    .info-box {
-      background: var(--panel-2);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px; padding: 14px;
-    }
-    .info-box span { display: block; font-size: 11px; color: var(--muted); }
-    .info-box strong { font-size: 15px; color: var(--gold); }
+    .card a.link:hover { color: var(--pink); text-shadow: 0 0 6px rgba(255,105,180,0.4); }
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       background: var(--panel);
       border: 1px solid var(--border-pink);
       padding: 8px 14px; border-radius: 999px;
-      font-size: 13px; color: var(--white);
+      font-size: 13px; color: var(--white); font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .chip:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(240, 185, 11, 0.08);
     }
 
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+    }
+    .info-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px; padding: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .info-box span { display: block; font-size: 11px; color: var(--muted); }
+    .info-box strong { font-size: 15px; color: var(--gold); }
+
     .disclaimer {
-      margin-top: 24px; background: var(--panel);
-      border: 1px solid var(--border);
+      margin-top: 28px; background: var(--panel);
+      border: 1px solid var(--border-pink);
       border-radius: 14px; padding: 16px 18px;
       font-size: 13px; color: var(--muted);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
     }
     .disclaimer strong { color: var(--pink); }
 
     footer {
-      margin-top: 32px; padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 36px; padding-top: 18px;
+      border-top: 1px solid rgba(255, 105, 180, 0.25);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
       font-size: 12px; color: var(--muted);
     }
@@ -247,18 +247,14 @@
       </nav>
     </header>
 
-    <section class="banner-card">
-      <div class="banner-visual">
+    <section class="banner-container">
+      <div class="banner-img-box">
         <img
-          src="banner.jpg"
-          data-fallbacks="banner.jpeg,banner.png,Banner.jpg,Banner.jpeg"
-          alt="CocoroShiba Official Banner"
+          src="banner.jpeg"
+          data-fallbacks="banner.jpg,banner.png,Banner.jpeg,Banner.jpg"
+          alt="CocoroShiba Official Banner with Top 100 Coins"
           onerror="handleBannerError(this)"
         />
-        <div class="banner-fallback-text" id="banner-fallback">
-          <h2>COCOROSHIBA</h2>
-          <p>Built The Real Way · 0% Tax · 100% Organic</p>
-        </div>
       </div>
       <div class="hero-body">
         <span class="tag">0% Tax · 100% Organic · No Paid Shillers</span>
@@ -356,9 +352,6 @@
       if (next) {
         img.dataset.fallbacks = list.join(',');
         img.src = next;
-      } else {
-        img.style.display = 'none';
-        document.getElementById('banner-fallback').style.display = 'block';
       }
     }
 
