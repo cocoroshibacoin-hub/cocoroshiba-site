@@ -4,86 +4,148 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CocoroShiba ($COCOROSHIBA) — Official Hub</title>
+
+  <link rel="icon" type="image/jpeg" href="banner.jpeg?v=2" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=2" />
+  <link rel="apple-touch-icon" href="banner.jpeg?v=2" />
+
   <style>
     :root {
-      --bg: #08070b;
-      --panel: rgba(18, 15, 23, 0.88);
-      --panel-2: rgba(28, 22, 36, 0.94);
-      --gold: #f0b90b;
-      --gold-light: #ffd700;
-      --pink: #ff69b4;
-      --pink-glow: #ff85c0;
+      --bg: #070609;
+      --panel: rgba(18, 14, 24, 0.88);
+      --panel-2: rgba(27, 20, 34, 0.94);
+      --gold: #f5c43b;
+      --gold-deep: #d49b1a;
+      --pink: #ff6fb5;
+      --pink-soft: rgba(255, 111, 181, 0.16);
       --white: #ffffff;
-      --text: #f8f9fa;
-      --muted: #c8c9d4;
-      --green: #00e676;
-      --border-gold: rgba(240, 185, 11, 0.35);
-      --border-pink: rgba(255, 105, 180, 0.35);
+      --text: #f7f7fb;
+      --muted: #c6c3d4;
+      --green: #22c55e;
+      --border-gold: rgba(245, 196, 59, 0.34);
+      --border-pink: rgba(255, 111, 181, 0.36);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 10% 15%, rgba(240, 185, 11, 0.22), transparent 42%),
-        radial-gradient(circle at 90% 15%, rgba(255, 105, 180, 0.22), transparent 42%),
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06), transparent 50%),
-        radial-gradient(circle at 80% 75%, rgba(240, 185, 11, 0.16), transparent 45%),
-        radial-gradient(circle at 20% 85%, rgba(255, 105, 180, 0.16), transparent 45%),
-        linear-gradient(135deg, #08070b 0%, #150f1b 45%, #1c150c 80%, #08070b 100%);
+        radial-gradient(circle at 12% 10%, rgba(245, 196, 59, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(255, 111, 181, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.05), transparent 46%),
+        radial-gradient(circle at 82% 86%, rgba(245, 196, 59, 0.15), transparent 42%),
+        radial-gradient(circle at 18% 88%, rgba(255, 111, 181, 0.14), transparent 42%),
+        linear-gradient(160deg, #070609 0%, #140d19 48%, #18120c 100%);
       background-attachment: fixed;
       color: var(--text);
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      line-height: 1.5;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 64px; }
-    
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 196, 59, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 25%, #000 35%, transparent 88%);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    .news-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(245, 196, 59, 0.14), rgba(255, 111, 181, 0.14), rgba(255, 255, 255, 0.06));
+      border: 1px solid var(--border-pink);
+      margin-bottom: 18px;
+      font-size: 12px;
+    }
+    .news-strip strong { color: var(--gold); }
+    .news-strip a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 1px solid var(--pink);
+    }
+
     header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 14px; padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 105, 180, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 111, 181, 0.24);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo-wrap {
-      width: 54px; height: 54px; border-radius: 50%;
-      overflow: hidden; border: 2.5px solid var(--gold);
-      box-shadow: 0 0 16px rgba(255, 105, 180, 0.4);
-      background: #110f15; display: flex; align-items: center; justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(255, 111, 181, 0.35);
+      background: #120e16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
     .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand h1 { font-size: 22px; font-weight: 800; color: var(--white); text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+    .brand h1 { font-size: 22px; font-weight: 900; color: var(--white); }
     .brand h1 span { color: var(--gold); }
-    .brand p { font-size: 12px; color: var(--pink); font-weight: 600; letter-spacing: 0.05em; }
-    
+    .brand p { font-size: 12px; color: var(--pink); font-weight: 600; }
+
     .nav { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav a {
-      text-decoration: none; color: var(--white); font-size: 13px; font-weight: 600;
-      padding: 8px 14px; border-radius: 8px; background: var(--panel);
-      border: 1px solid rgba(255, 105, 180, 0.25);
-      transition: all 0.25s ease;
+      text-decoration: none;
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.2s ease;
     }
     .nav a:hover {
       border-color: var(--gold);
       color: var(--gold);
-      box-shadow: 0 0 12px rgba(240, 185, 11, 0.35);
-      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(255, 111, 181, 0.25);
     }
 
-    /* Banner Hero Container */
     .banner-container {
-      margin-top: 24px;
+      margin-top: 22px;
       border-radius: 20px;
       overflow: hidden;
-      border: 2px solid var(--gold);
-      box-shadow: 0 12px 36px rgba(255, 105, 180, 0.15), 0 0 20px rgba(240, 185, 11, 0.15);
+      border: 1.5px solid var(--border-gold);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48), 0 0 24px rgba(255, 111, 181, 0.14);
       background: var(--panel-2);
     }
     .banner-img-box {
       width: 100%;
       aspect-ratio: 16 / 9;
-      position: relative;
-      background: #000;
+      background: #09070c;
       overflow: hidden;
     }
     .banner-img-box img {
@@ -92,129 +154,163 @@
       object-fit: cover;
       display: block;
     }
-    
+
     .hero-body {
-      padding: 26px 24px;
-      background: linear-gradient(180deg, rgba(18, 15, 23, 0.95), rgba(28, 22, 36, 0.98));
-      border-top: 1px solid rgba(255, 105, 180, 0.3);
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(18, 14, 24, 0.94), rgba(26, 18, 32, 0.98));
+      border-top: 1px solid var(--border-pink);
     }
     .tag {
-      display: inline-block; font-size: 12px; font-weight: 700;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--white);
-      background: linear-gradient(90deg, rgba(240, 185, 11, 0.3), rgba(255, 105, 180, 0.3));
-      border: 1px solid var(--pink);
-      padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
-      box-shadow: 0 0 10px rgba(255, 105, 180, 0.2);
+      background: linear-gradient(90deg, rgba(245, 196, 59, 0.25), rgba(255, 111, 181, 0.25));
+      border: 1px solid var(--border-pink);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
     .hero-body h2 { font-size: 30px; font-weight: 900; margin-bottom: 10px; color: var(--white); }
-    .hero-body h2 span { color: var(--gold); text-shadow: 0 0 10px rgba(240,185,11,0.3); }
+    .hero-body h2 span { color: var(--gold); }
     .hero-body p { color: var(--muted); max-width: 760px; font-size: 15px; }
-    
+
     .ca-bar {
-      margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      background: rgba(10, 8, 14, 0.85);
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: rgba(8, 7, 11, 0.85);
       border: 1px solid var(--border-gold);
-      padding: 10px 16px; border-radius: 10px; font-size: 13px;
-      box-shadow: inset 0 0 12px rgba(240, 185, 11, 0.1);
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 13px;
     }
     .ca-bar strong { color: var(--pink); }
     .ca-bar code { color: var(--gold); font-weight: 600; word-break: break-all; font-family: monospace; }
     .btn {
-      background: linear-gradient(90deg, var(--gold), #ffca28);
-      color: #0b070e; border: none; font-weight: 800;
-      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px;
-      transition: all 0.2s ease;
-      box-shadow: 0 0 12px rgba(240, 185, 11, 0.3);
+      background: linear-gradient(90deg, var(--gold), #ffe07d);
+      color: #100b14;
+      border: none;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
     }
-    .btn:hover {
-      filter: brightness(1.15);
-      transform: scale(1.02);
-      box-shadow: 0 0 16px rgba(240, 185, 11, 0.5);
-    }
+    .btn:hover { filter: brightness(1.08); }
 
     .section-title {
-      margin: 36px 0 16px; font-size: 19px; font-weight: 800;
+      margin: 34px 0 14px;
+      font-size: 19px;
+      font-weight: 800;
       color: var(--white);
-      display: flex; align-items: center; gap: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .section-title::before {
       content: "";
-      display: inline-block;
-      width: 6px; height: 20px;
+      width: 6px;
+      height: 20px;
       border-radius: 4px;
       background: linear-gradient(180deg, var(--gold), var(--pink));
-      box-shadow: 0 0 8px var(--pink);
     }
 
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--border-gold);
-      border-radius: 16px; padding: 20px;
-      display: flex; flex-direction: column;
-      justify-content: space-between; gap: 16px;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
       backdrop-filter: blur(10px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-      transition: all 0.25s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--pink);
-      box-shadow: 0 8px 24px rgba(255, 105, 180, 0.25);
-    }
+    .card:hover { transform: translateY(-2px); border-color: var(--pink); }
     .badge {
-      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-      background: rgba(0, 230, 118, 0.15); color: var(--green); width: fit-content;
-      border: 1px solid rgba(0, 230, 118, 0.35);
-      box-shadow: 0 0 8px rgba(0, 230, 118, 0.2);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--green);
+      width: fit-content;
+      border: 1px solid rgba(34, 197, 94, 0.35);
     }
     .card h3 { font-size: 18px; margin-bottom: 6px; color: var(--white); }
     .card p { font-size: 13px; color: var(--muted); }
     .card a.link { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13px; }
-    .card a.link:hover { color: var(--pink); text-shadow: 0 0 6px rgba(255,105,180,0.4); }
+    .card a.link:hover { color: var(--pink); }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; }
     .chip {
       background: var(--panel);
       border: 1px solid var(--border-pink);
-      padding: 8px 14px; border-radius: 999px;
-      font-size: 13px; color: var(--white); font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--white);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.2s ease;
     }
-    .chip:hover {
+    a.chip:hover {
       border-color: var(--gold);
       color: var(--gold);
-      background: rgba(240, 185, 11, 0.08);
+      background: rgba(245, 196, 59, 0.1);
+    }
+    .chip-vote {
+      border-color: var(--gold);
+      background: linear-gradient(90deg, rgba(245, 196, 59, 0.18), rgba(255, 111, 181, 0.18));
     }
 
     .info-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
     }
     .info-box {
       background: var(--panel-2);
       border: 1px solid var(--border-gold);
-      border-radius: 12px; padding: 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      border-radius: 12px;
+      padding: 14px;
     }
     .info-box span { display: block; font-size: 11px; color: var(--muted); }
     .info-box strong { font-size: 15px; color: var(--gold); }
 
     .disclaimer {
-      margin-top: 28px; background: var(--panel);
+      margin-top: 26px;
+      background: var(--panel);
       border: 1px solid var(--border-pink);
-      border-radius: 14px; padding: 16px 18px;
-      font-size: 13px; color: var(--muted);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--muted);
     }
     .disclaimer strong { color: var(--pink); }
 
     footer {
-      margin-top: 36px; padding-top: 18px;
-      border-top: 1px solid rgba(255, 105, 180, 0.25);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      font-size: 12px; color: var(--muted);
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 111, 181, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
     }
     footer a { color: var(--white); text-decoration: none; margin-right: 12px; }
     footer a:hover { color: var(--gold); }
@@ -222,13 +318,18 @@
 </head>
 <body>
   <div class="container">
+    <div class="news-strip">
+      <span><strong>ECOSYSTEM LIVE:</strong> 0% Tax · 100% Organic · BNB Smart Chain</span>
+      <a href="https://news.cocoroshiba.com" target="_blank" rel="noopener">Read news.cocoroshiba.com →</a>
+    </div>
+
     <header>
       <div class="brand">
         <div class="brand-logo-wrap">
           <img
             id="brand-logo"
-            src="logo.svg"
-            data-fallbacks="logo.jpeg,logo.jpg,logo.png,logo,logo.svg.svg"
+            src="logo.svg?v=2"
+            data-fallbacks="logo.jpeg?v=2,logo.jpg?v=2,logo.png?v=2,logo?v=2,logo.svg.svg?v=2"
             alt="CocoroShiba Logo"
             onerror="handleLogoError(this)"
           />
@@ -250,8 +351,8 @@
     <section class="banner-container">
       <div class="banner-img-box">
         <img
-          src="banner.jpeg"
-          data-fallbacks="banner.jpg,banner.png,Banner.jpeg,Banner.jpg"
+          src="banner.jpeg?v=2"
+          data-fallbacks="banner.jpg?v=2,banner.png?v=2,Banner.jpeg?v=2,Banner.jpg?v=2"
           alt="CocoroShiba Official Banner with Top 100 Coins"
           onerror="handleBannerError(this)"
         />
@@ -265,7 +366,7 @@
         <div class="ca-bar">
           <strong>Contract (BSC):</strong>
           <code id="ca">0xe13528fcccc3306d3accfef436236fe780ab4444</code>
-          <button class="btn" onclick="copyCA()">Copy CA</button>
+          <button class="btn" id="copy-btn" onclick="copyCA()">Copy CA</button>
         </div>
       </div>
     </section>
@@ -302,13 +403,17 @@
 
     <h3 class="section-title">Trackers &amp; Listings</h3>
     <section class="chips">
-      <span class="chip">BscScan Verified</span>
-      <span class="chip">DEXTools</span>
-      <span class="chip">Defined.fi</span>
-      <span class="chip">Ave.ai</span>
-      <span class="chip">Coinmun</span>
-      <span class="chip">CoinMooner</span>
+      <a class="chip" href="https://bscscan.com/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" rel="noopener">BscScan Verified ↗</a>
+      <a class="chip" href="https://www.dextools.io/app/bnb/pair-explorer/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" rel="noopener">DEXTools ↗</a>
+      <a class="chip" href="https://www.defined.fi/token/bsc/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank" rel="noopener">Defined.fi ↗</a>
+      <a class="chip" href="https://ave.ai/token/0xe13528fcccc3306d3accfef436236fe780ab4444-bsc" target="_blank" rel="noopener">Ave.ai ↗</a>
       <span class="chip">OKX Wallet</span>
+    </section>
+
+    <h3 class="section-title">🗳 Vote Daily to Support Us</h3>
+    <section class="chips">
+      <a class="chip chip-vote" href="https://coinmun.com/coins/cocoroshiba" target="_blank" rel="noopener">Coinmun ↗</a>
+      <a class="chip chip-vote" href="https://coinmooner.com/coins/cocoroshiba-cocoroshiba" target="_blank" rel="noopener">CoinMooner ↗</a>
     </section>
 
     <h3 class="section-title">Core Principles</h3>
@@ -342,7 +447,7 @@
         img.dataset.fallbacks = list.join(',');
         img.src = next;
       } else {
-        img.outerHTML = '<span style="font-weight:900;font-size:18px;color:#f0b90b;">CS</span>';
+        img.outerHTML = '<span style="font-weight:900;font-size:18px;color:#f5c43b;">CS</span>';
       }
     }
 
@@ -358,6 +463,12 @@
     function copyCA() {
       const ca = document.getElementById('ca').textContent.trim();
       navigator.clipboard?.writeText(ca);
+      const btn = document.getElementById('copy-btn');
+      if (btn) {
+        const old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      }
     }
   </script>
 </body>
